@@ -1,0 +1,133 @@
+/* RESET */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: Arial, sans-serif;
+}
+
+/* BACKGROUND */
+body {
+  background: #ffd1dc;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* CALCULATOR BODY */
+.calculator {
+  width: 320px;
+  background: #f6eef4;
+  border-radius: 12px;
+  padding: 10px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.18);
+}
+
+/* TITLE BAR (RETRO WINDOWS STYLE) */
+.title-bar {
+  height: 28px;
+  background: linear-gradient(to right, #d7bce8, #f7c1dc);
+  border-radius: 8px 8px 0 0;
+  padding: 0 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 13px;
+  color: #000;
+}
+
+.window-buttons span {
+  margin-left: 6px;
+  font-size: 12px;
+  cursor: default;
+}
+
+/* DISPLAY */
+.display {
+  width: 100%;
+  height: 48px;
+  margin: 10px 0;
+  padding: 8px 10px;
+  font-size: 22px;
+  text-align: right;
+  background: #ffffff;
+  border: none;
+  border-radius: 6px;
+  color: #000;
+}
+
+/* BUTTON GRID */
+.buttons {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+}
+
+/* BUTTON BASE (PIXEL UI) */
+button {
+  height: 36px;
+  background: #eac7da;
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+  color: #000;
+  cursor: pointer;
+
+  box-shadow: none;
+
+  transition:
+    background 0.12s ease,
+    box-shadow 0.12s ease,
+    transform 0.12s ease;
+}
+
+/* 🔥 PIXEL-PERFECT WHITE EDGE GLOW (MATCHES PHOTO) */
+button:hover {
+  background: #e0b4cc;
+  transform: translateY(-1px);
+
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.9),
+    0 0 0 1px rgba(255, 255, 255, 0.95),
+    0 1px 2px rgba(255, 255, 255, 0.35);
+}
+
+button:active {
+  transform: translateY(0);
+  box-shadow:
+    inset 0 2px 3px rgba(0,0,0,0.18),
+    inset 0 -1px 0 rgba(255,255,255,0.4);
+}
+
+
+/* EQUALS BUTTON */
+.equals {
+  grid-row: span 2;
+  height: auto;
+  background: #dba7c8;
+}
+
+.equals:hover {
+  background: #d192b9;
+}
+
+/* ZERO BUTTON */
+.zero {
+  grid-column: span 2;
+}
+.display.flash {
+  animation: flashDisplay 0.18s ease;
+}
+
+@keyframes flashDisplay {
+  0%   { background: #ffffff; }
+  50%  { background: #f2e6ef; }
+  100% { background: #ffffff; }
+}
+button.key-active {
+  box-shadow:
+    inset 0 2px 3px rgba(0,0,0,0.2),
+    inset 0 -1px 0 rgba(255,255,255,0.4);
+}
+
